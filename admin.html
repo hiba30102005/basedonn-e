@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>RoomBook Admin | Dashboard</title>
+	<meta name="description" content="Dashboard administrateur RoomBook pour gérer les réservations, les salles et les employés." />
+	<link rel="stylesheet" href="index.css" />
+	<script defer src="admin-auth.js"></script>
+	<script defer src="db-data.js"></script>
+	<script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+	<div class="background-orb orb-one"></div>
+	<div class="background-orb orb-two"></div>
+
+	<header class="topbar">
+		<div class="brand">
+			<img src="logo.jpeg" alt="RoomBook" class="brand-logo" />
+			<div>
+				<p class="eyebrow">Espace administrateur</p>
+				<h1>RoomBook Admin</h1>
+			</div>
+		</div>
+
+		<nav class="topnav">
+			<a href="#overview">Vue globale</a>
+			<a href="#reservationsAdmin">Réservations</a>
+			<a href="#catalogue">Catalogue</a>
+		</nav>
+
+		<div class="topbar-actions">
+			<a class="mode-toggle mode-toggle--ghost" href="index.html">Retour accueil</a>
+			<button class="mode-toggle" type="button" id="adminLogout">Déconnexion</button>
+		</div>
+	</header>
+
+	<main class="app-shell admin-shell">
+		<section class="admin-hero panel" id="overview">
+			<div class="admin-hero__copy">
+				<p class="eyebrow">Supervision</p>
+				<h2>Validez les réservations, gérez les salles et gardez le planning fluide.</h2>
+				<p class="hero-text">Cette interface centralise les demandes, le catalogue des salles et le répertoire des employés dans un dashboard clair et premium.</p>
+				<div class="hero-actions">
+					<a href="#reservationsAdmin" class="button button-primary">Voir les réservations</a>
+					<a href="#catalogue" class="button button-secondary">Gérer le catalogue</a>
+				</div>
+			</div>
+			<div class="admin-hero__panel">
+				<div class="hero-card hero-card--compact">
+					<div class="hero-card__top">
+						<span>Aperçu du planning</span>
+						<strong id="adminWeekLabel">Vue actuelle</strong>
+					</div>
+					<div class="hero-card__timeline" id="adminTimeline"></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="admin-metrics" id="adminStats"></section>
+
+		<section class="panel admin-filters">
+			<div class="section-head section-head--stacked">
+				<div>
+					<p class="eyebrow">Filtres</p>
+					<h3>Recherche et tri</h3>
+				</div>
+				<div class="filter-grid filter-grid--admin">
+					<label>
+						<span>Salle</span>
+						<select id="adminFilterRoom"></select>
+					</label>
+					<label>
+						<span>Date</span>
+						<input type="date" id="adminFilterDate" />
+					</label>
+					<label>
+						<span>Statut</span>
+						<select id="adminFilterStatus">
+							<option value="all">Tous</option>
+							<option value="en_attente">En attente</option>
+							<option value="confirmee">Confirmée</option>
+							<option value="annulee">Annulée</option>
+						</select>
+					</label>
+					<label>
+						<span>Recherche</span>
+						<input type="search" id="adminFilterSearch" placeholder="Titre, salle, employé" />
+					</label>
+				</div>
+			</div>
+		</section>
+
+		<section id="reservationsAdmin" class="panel">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">Réservations</p>
+					<h3>Validation des réservations</h3>
+				</div>
+				<span class="chip" id="adminReservationCount">0 réservation</span>
+			</div>
+			<div class="table-wrap table-wrap--admin">
+				<table class="data-table data-table--admin">
+					<thead>
+						<tr>
+							<th>Date</th>
+							<th>Horaire</th>
+							<th>Salle</th>
+							<th>Employé</th>
+							<th>Titre</th>
+							<th>Statut</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="adminReservationsTable"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="admin-sections" id="catalogue">
+			<section class="panel panel--soft">
+				<div class="section-head">
+					<div>
+						<p class="eyebrow">Actions</p>
+						<h3>Réservations à traiter</h3>
+					</div>
+				</div>
+				<div id="adminQueue" class="admin-list"></div>
+			</section>
+
+			<section class="panel panel--soft">
+				<div class="section-head">
+					<div>
+						<p class="eyebrow">Salles</p>
+						<h3>Gestion des salles</h3>
+					</div>
+					<span class="chip" id="adminRoomCount">0 salle</span>
+				</div>
+				<form id="adminRoomForm" class="form-grid form-grid--compact">
+					<input type="hidden" id="adminRoomId" />
+					<label>
+						<span>Nom</span>
+						<input type="text" id="adminRoomName" required />
+					</label>
+					<label>
+						<span>Capacité</span>
+						<input type="number" id="adminRoomCapacity" min="1" required />
+					</label>
+					<label class="full-width">
+						<span>Équipements</span>
+						<textarea id="adminRoomEquipments" rows="3"></textarea>
+					</label>
+					<div class="form-actions full-width">
+						<button class="button button-primary" type="submit">Enregistrer</button>
+						<button class="button button-secondary" type="button" id="adminResetRoom">Réinitialiser</button>
+					</div>
+				</form>
+				<div id="adminRoomsList" class="room-cards"></div>
+			</section>
+
+			<section class="panel panel--soft">
+				<div class="section-head">
+					<div>
+						<p class="eyebrow">Employés</p>
+						<h3>Répertoire employé</h3>
+					</div>
+					<span class="chip" id="adminEmployeeCount">0 employé</span>
+				</div>
+				<form id="adminEmployeeForm" class="form-grid form-grid--compact">
+					<input type="hidden" id="adminEmployeeId" />
+					<label>
+						<span>Nom</span>
+						<input type="text" id="adminEmployeeName" required />
+					</label>
+					<label>
+						<span>Email</span>
+						<input type="email" id="adminEmployeeEmail" required />
+					</label>
+					<label class="full-width">
+						<span>Département</span>
+						<input type="text" id="adminEmployeeDepartment" />
+					</label>
+					<div class="form-actions full-width">
+						<button class="button button-primary" type="submit">Enregistrer</button>
+						<button class="button button-secondary" type="button" id="adminResetEmployee">Réinitialiser</button>
+					</div>
+				</form>
+				<div id="adminEmployeesList" class="mini-list"></div>
+			</section>
+		</section>
+	</main>
+</body>
+</html>

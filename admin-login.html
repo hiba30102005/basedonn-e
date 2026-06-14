@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>RoomBook Admin | Connexion</title>
+	<meta name="description" content="Connexion administrateur RoomBook." />
+	<link rel="stylesheet" href="index.css" />
+	<script defer src="admin-auth.js"></script>
+	<script defer src="admin-login.js"></script>
+</head>
+<body class="login-page">
+	<div class="background-orb orb-one"></div>
+	<div class="background-orb orb-two"></div>
+
+	<main class="login-shell">
+		<section class="login-hero panel">
+			<div class="login-hero__copy">
+				<div class="login-brand">
+					<img src="logo.jpeg" alt="RoomBook" class="brand-logo brand-logo--large" />
+					<div>
+						<p class="eyebrow">Espace administrateur</p>
+						<h1>RoomBook Admin</h1>
+					</div>
+				</div>
+
+				<p class="hero-text">Une interface premium pour contrôler les réservations, valider les créneaux et superviser les salles sans friction.</p>
+
+				<div class="login-features">
+					<div class="login-feature">
+						<span>Validation</span>
+						<strong>Réservations en attente</strong>
+					</div>
+					<div class="login-feature">
+						<span>Gestion</span>
+						<strong>Salles et employés</strong>
+					</div>
+					<div class="login-feature">
+						<span>Accès</span>
+						<strong>Compte sécurisé</strong>
+					</div>
+				</div>
+			</div>
+
+			<div class="login-hero__visual">
+				<div class="login-preview-card">
+					<p class="eyebrow">Vue admin</p>
+					<h2>Gérez RoomBook avec clarté.</h2>
+					<p>Un espace conçu pour aller à l’essentiel, avec une interface douce, nette et moderne.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="login-card panel">
+			<div class="login-card__head">
+				<p class="eyebrow">Connexion</p>
+				<h3>Se connecter</h3>
+			</div>
+
+			<form id="adminLoginForm" class="login-form">
+				<label>
+					<span>Email</span>
+					<input type="email" id="adminEmail" placeholder="admin@roombook.ma" autocomplete="username" required />
+				</label>
+				<label>
+					<span>Mot de passe</span>
+					<input type="password" id="adminPassword" placeholder="••••••••" autocomplete="current-password" required />
+				</label>
+				<label class="login-remember">
+					<input type="checkbox" id="adminRememberMe" checked />
+					<span>Se souvenir de moi</span>
+				</label>
+				<button class="button button-primary button-block" type="submit">Accéder au dashboard</button>
+				<div class="notice login-notice" id="adminLoginNotice" role="status" aria-live="polite"></div>
+			</form>
+
+			<div class="login-hint">
+				<span>Compte de démonstration</span>
+				<strong>admin@roombook.ma</strong>
+				<strong>Admin@2026</strong>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

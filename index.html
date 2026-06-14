@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>RoomBook | Réservation de salles premium</title>
+	<meta name="description" content="RoomBook, la plateforme premium de gestion et réservation de salles de réunion avec planning hebdomadaire, validation admin et contrôle des conflits." />
+	<link rel="stylesheet" href="index.css" />
+	<script defer src="db-data.js"></script>
+	<script defer src="index.js"></script>
+</head>
+<body class="index-page">
+	<div class="background-orb orb-one"></div>
+	<div class="background-orb orb-two"></div>
+
+	<header class="topbar">
+		<div class="brand">
+			<img src="logo.jpeg" alt="RoomBook" class="brand-logo" />
+			<div>
+				<p class="eyebrow">Gestion de réservation</p>
+				<h1>RoomBook</h1>
+			</div>
+		</div>
+
+		<nav class="topnav">
+			<a href="#planning">Planning</a>
+			<a href="#reservation">Réserver</a>
+			<a href="admin-login.html">Admin</a>
+		</nav>
+	</header>
+
+	<main class="app-shell">
+		<section class="hero panel">
+			<div class="hero-copy">
+				<p class="eyebrow">Book your space</p>
+				<h2>Réservez une salle au bon créneau, sans conflit, avec une vue claire sur toute la semaine.</h2>
+				<p class="hero-text">RoomBook centralise les salles, les employés et les réservations dans une interface premium qui signale instantanément les créneaux indisponibles et laisse l’administrateur valider les demandes.</p>
+
+				<div class="hero-actions">
+					<a href="#reservation" class="button button-primary">Créer une réservation</a>
+					<a href="#planning" class="button button-secondary">Voir le planning</a>
+				</div>
+
+				<div class="hero-stats" id="statsStrip"></div>
+			</div>
+
+			<div class="hero-visual">
+				<div class="hero-card">
+					<img src="salle 1.png" alt="Salle de réunion RoomBook" class="hero-card__image" />
+					<div class="hero-card__top">
+						<span>Planification de la semaine</span>
+						<strong id="selectedWeekLabel">Semaine en cours</strong>
+					</div>
+					<div class="hero-card__timeline" id="timelinePreview"></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="control-panel panel">
+			<div>
+				<p class="eyebrow">Filtres intelligents</p>
+				<h3>Affinez la vue par salle, date et statut.</h3>
+			</div>
+			<div class="filter-grid">
+				<label>
+					<span>Salle</span>
+					<select id="filterRoom"></select>
+				</label>
+				<label>
+					<span>Date</span>
+					<input type="date" id="filterDate" />
+				</label>
+				<label>
+					<span>Statut</span>
+					<select id="filterStatus">
+						<option value="all">Tous</option>
+						<option value="en_attente">En attente</option>
+						<option value="confirmee">Confirmée</option>
+						<option value="annulee">Annulée</option>
+					</select>
+				</label>
+				<label>
+					<span>Recherche</span>
+					<input type="search" id="filterSearch" placeholder="Titre, employé, salle" />
+				</label>
+			</div>
+		</section>
+
+		<section class="layout-grid">
+			<div class="content-column">
+				<section id="reservation" class="panel">
+					<div class="section-head">
+						<div>
+							<p class="eyebrow">Réservation</p>
+							<h3>Formulaire de réservation</h3>
+						</div>
+						<span class="chip" id="formModeChip">Nouvelle demande</span>
+					</div>
+
+					<form id="reservationForm" class="form-grid">
+						<input type="hidden" id="reservationId" />
+						<label>
+							<span>Titre</span>
+							<input type="text" id="reservationTitle" placeholder="Réunion stratégie Q3" required />
+						</label>
+						<label>
+							<span>Salle</span>
+							<select id="reservationRoom" required></select>
+						</label>
+						<label>
+							<span>Employé</span>
+							<select id="reservationEmployee" required></select>
+						</label>
+						<label>
+							<span>Date</span>
+							<input type="date" id="reservationDate" required />
+						</label>
+						<label>
+							<span>Heure début</span>
+							<input type="time" id="reservationStart" required />
+						</label>
+						<label>
+							<span>Heure fin</span>
+							<input type="time" id="reservationEnd" required />
+						</label>
+						<label class="full-width">
+							<span>Notes</span>
+							<textarea id="reservationNotes" rows="3" placeholder="Matériel, contexte, besoin de visioconférence..."></textarea>
+						</label>
+						<div class="form-actions full-width">
+							<button class="button button-primary" type="submit" id="submitReservation">Réserver le créneau</button>
+							<button class="button button-secondary" type="button" id="resetReservation">Réinitialiser</button>
+						</div>
+					</form>
+
+					<div class="notice" id="reservationNotice" role="status" aria-live="polite"></div>
+				</section>
+
+				<section id="planning" class="panel">
+					<div class="section-head">
+						<div>
+							<p class="eyebrow">Planning hebdomadaire</p>
+							<h3>Grille jours / heures</h3>
+						</div>
+						<div class="section-tools">
+							<button class="button button-secondary button-small" type="button" id="prevWeek">Semaine précédente</button>
+							<button class="button button-secondary button-small" type="button" id="todayWeek">Aujourd’hui</button>
+							<button class="button button-secondary button-small" type="button" id="nextWeek">Semaine suivante</button>
+						</div>
+					</div>
+					<div class="planner-meta">
+						<strong id="plannerRoomLabel">Salle sélectionnée</strong>
+						<span id="plannerHint">Cliquez sur un créneau libre pour pré-remplir le formulaire.</span>
+					</div>
+					<div class="planner-wrap">
+						<div id="plannerGrid" class="planner-grid"></div>
+					</div>
+				</section>
+			</div>
+		</section>
+
+		<footer class="footer panel">
+			<div>
+				<p class="eyebrow">RoomBook</p>
+				<strong>Gestion simple, élégante et rapide des salles de réunion.</strong>
+			</div>
+			<div class="footer-links">
+				<a href="#planning">Planning</a>
+				<a href="#reservation">Réserver</a>
+				<a href="admin-login.html">Admin</a>
+			</div>
+		</footer>
+	</main>
+</body>
+</html>
